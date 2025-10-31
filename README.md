@@ -26,7 +26,7 @@
 ### Parameters:
 - --folders = number of subdirectories to create.
 
-- --blobs = number of blobs to create in each root directorie and subdirectories.
+- --blobs = number of blobs to create in root directory and each subdirectories.
 
 ### Output example:
     Folders Loop: 0 - Folder Name:
@@ -36,3 +36,4 @@
     Folders Loop: 1 - Folder Name: mrVVM8n5DB3c2A==
     Folder Loop: 1. Blob Upload Loop: 0 = Blob Name: mrVVM8n5DB3c2A==/data-pbgU4aZj6o7t2Nd8MrQ0.txt - Bytes Size: 2888655
     Folder Loop: 1. Blob Upload Loop: 1 = Blob Name: mrVVM8n5DB3c2A==/data-p97RL0SSWB8L2GXZj9r.txt - Bytes Size: 459330
+
