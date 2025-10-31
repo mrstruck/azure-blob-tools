@@ -19,21 +19,27 @@ parser.add_argument("--blobs", type=int, required=True, help="Number of blobs to
 # Parse Arguments
 args = parser.parse_args()
 
-# TODO: Replace <storage-account-name> with your actual storage account name
+# Storage Details Variables
 account_url = "https://" + args.storage + ".blob.core.windows.net"
-credential = DefaultAzureCredential()
 container_name = args.container
+
+# If you are not running this script on a VM with a managed identity, run the az login command first. 
+# Don't forget to grant permissions to the managed identity or user (az login) on the storage account.
+credential = DefaultAzureCredential()
 
 # Create the BlobServiceClient object
 blob_service_client = BlobServiceClient(account_url, credential=credential)
 
+# Upload a block blob from a stream
 def populate_blob_stream(blob_service_client: BlobServiceClient, container_name: str, folder_name: str, folder_loop: str):
     for i in range(args.blobs):
         blob_name = ""
 
+        # Get a Random Size for each blob
         factor = random.randint(100, 3000)
         bytes_size = random.randint(100, 2000) * factor
 
+        # Gen a Random name for each blob
         index_random = base64.b64encode(os.urandom(15)).decode('utf-8', errors='ignore')
         index = index_random.replace("/", "")
 
@@ -46,8 +52,10 @@ def populate_blob_stream(blob_service_client: BlobServiceClient, container_name:
 
         blob_client = blob_service_client.get_blob_client(container=container_name, blob=blob_name)
         input_stream = io.BytesIO(os.urandom(bytes_size))
-        up_blob = blob_client.upload_blob(input_stream, blob_type="BlockBlob")
+        blob_data = base64.b64encode(input_stream.getvalue()).decode('utf-8', errors='ignore')
+        up_blob = blob_client.upload_blob(blob_data, blob_type="BlockBlob")
 
+# Starting the creation of blobs
 for i in range(args.folders):
     if i < 1:
         folder_name = ""
